@@ -1,129 +1,165 @@
-Focus Dataiku – Pipeline ESG & Double matérialité (CSRD)
-Objectif de cette page
+# 🔎 Focus Dataiku – Pipeline ESG & Double Matérialité (CSRD)
 
-Cette page présente le rôle central de Dataiku DSS dans le projet ESG / CSRD.
-L’objectif est de montrer comment Dataiku est utilisé comme plateforme de structuration, d’analyse et de scoring, en amont de la restitution Power BI.
+Ce projet met en avant l’utilisation de **Dataiku DSS** comme **brique centrale d’un pipeline ESG complet**, depuis l’exploration des données jusqu’à la restitution décisionnelle dans Power BI, en passant par le scoring et la double matérialité.
 
-Ce projet ne se limite pas à un exercice technique : il vise à reproduire une chaîne analytique ESG réaliste, exploitable dans un contexte de pilotage stratégique et de conformité CSRD.
+L’objectif n’est pas uniquement de produire des scores ESG, mais de **structurer une chaîne analytique robuste, explicable et exploitable dans un contexte CSRD**.
 
-Rôle de Dataiku dans le projet
+---
 
-Dataiku est utilisé comme socle analytique principal, avec quatre fonctions clés :
+## 🎯 Rôle de Dataiku dans le projet
 
-• Préparer et fiabiliser les données ESG
-• Construire les scores ESG (E, S, G et Global)
-• Mettre en œuvre la logique de double matérialité
-• Produire des datasets prêts à l’analyse décisionnelle
+Dataiku est utilisé comme **plateforme d’orchestration data & analytics**, avec quatre rôles clés :
 
-L’ensemble des calculs métier est volontairement réalisé en amont, afin de garantir la traçabilité et l’auditabilité des résultats.
+1. **Structuration et fiabilisation des données ESG**
+2. **Calcul des scores ESG (E, S, G, Global)**
+3. **Construction des indicateurs de matérialité (impact & risque financier)**
+4. **Préparation des datasets prêts à l’analyse décisionnelle (Power BI)**
 
-Structuration du pipeline Dataiku
+---
 
-Le pipeline Dataiku est organisé autour d’un Flow clair et progressif :
+## 🧱 Architecture Dataiku (vue logique)
 
-Sources de données
-– Données ESG environnementales, sociales et de gouvernance
-– Données financières (revenus, intensité carbone, risques)
-– Dimensions métier (secteurs, pays, entreprises)
+**Sources**
+- Datasets ESG multi-axes (Environnement, Social, Gouvernance)
+- Données financières (revenus, intensités, risques)
+- Données catégorielles (secteurs, pays, entreprises)
 
-Étapes Dataiku
-– Nettoyage et normalisation des indicateurs
-– Agrégations par entreprise
-– Calcul des scores ESG
-– Construction des indicateurs de matérialité
-– Segmentation et enrichissements analytiques
+⬇️
 
-Sorties
-– Dataset ESG agrégé (1 ligne = 1 entreprise)
-– Dataset Double matérialité (performance vs risque financier)
-– Datasets optimisés pour Power BI
+**Dataiku Flow**
+- Nettoyage & normalisation
+- Agrégations métier
+- Calculs de scores
+- Segmentation & matérialité
 
-Préparation et qualité des données
+⬇️
 
-Les recettes Dataiku permettent de garantir :
+**Sorties**
+- Dataset ESG agrégé (1 ligne = 1 entreprise)
+- Dataset Double matérialité (performance vs risque)
+- Datasets prêts pour Power BI (modèle analytique)
 
-• Cohérence des formats et des unités
-• Gestion contrôlée des valeurs manquantes
-• Normalisation des scores (échelles comparables)
-• Suppression des ambiguïtés de calcul
+---
 
-Cette étape est essentielle pour éviter toute logique de “boîte noire” dans les analyses ESG.
+## 🧹 Préparation & qualité des données (Dataiku Recipes)
 
-Calcul des scores ESG
+Dans Dataiku, plusieurs recettes sont utilisées pour garantir la qualité et la cohérence :
 
-Les scores ESG sont calculés directement dans Dataiku :
+- **Nettoyage**
+  - gestion des valeurs manquantes
+  - contrôle des plages de valeurs (scores normalisés 0–1)
+- **Standardisation**
+  - homogénéisation des indicateurs ESG
+  - mise à l’échelle pour comparabilité inter-secteurs
+- **Agrégation métier**
+  - regroupement par entreprise
+  - consolidation multi-indicateurs
 
-– Score Environnement (E)
-– Score Social (S)
-– Score Gouvernance (G)
-– Score ESG Global
+👉 Objectif : **éviter toute logique “boîte noire”** et garantir une lecture claire des scores.
+
+---
+
+## 📊 Calcul des scores ESG dans Dataiku
+
+Les scores sont calculés **avant toute visualisation**, directement dans le pipeline Dataiku :
+
+- **Score E (Environnement)**
+- **Score S (Social)**
+- **Score G (Gouvernance)**
+- **Score ESG Global**
 
 Chaque score repose sur :
-• des indicateurs explicites
-• des pondérations maîtrisées
-• une logique reproductible et documentée
+- des indicateurs explicites
+- des pondérations contrôlées
+- une logique reproductible
 
-Ce choix permet de dissocier clairement :
-→ la logique de calcul (Dataiku)
-→ la logique de visualisation (Power BI)
+👉 Le calcul dans Dataiku permet :
+- traçabilité
+- auditabilité
+- indépendance vis-à-vis de l’outil de restitution
 
-Double matérialité : logique mise en œuvre
+---
 
-La double matérialité est construite autour de deux axes distincts :
+## ⚖️ Double matérialité : approche Dataiku
 
-Matérialité d’impact
-– Mesurée via le score ESG Global
-– Représente la maturité ESG intrinsèque de l’entreprise
+La double matérialité est construite autour de deux axes :
 
-Matérialité financière
-– Mesurée via un Financial Risk Score
-– Représente l’exposition économique aux risques ESG
+### 1️⃣ Matérialité d’impact (performance ESG)
+- basée sur le **score ESG Global**
+- reflète la maturité ESG intrinsèque de l’entreprise
 
-Ces deux dimensions sont croisées dans Dataiku afin de :
-• positionner chaque entreprise dans un quadrant
-• produire une lecture stratégique exploitable
-• identifier les priorités d’action ESG
+### 2️⃣ Matérialité financière (risque)
+- basée sur un **Financial Risk Score**
+- reflète l’exposition économique aux enjeux ESG
 
-Approche analytique et Machine Learning
+Ces deux axes sont **croisés dans Dataiku**, puis exportés sous forme de variables prêtes à l’analyse :
+- Positionnement quadrant
+- Lecture stratégique (priorité d’action, vigilance, etc.)
 
-Le projet intègre une phase exploratoire avancée :
+---
 
-– EDA en Python (Jupyter)
-• distributions des scores
-• corrélations ESG / finance / secteurs
+## 🤖 Machine Learning & segmentation (Dataiku + Jupyter)
 
-– Segmentation par K-Means
-• identification de profils d’entreprises
-• regroupement par maturité ESG et risque
+Le projet inclut une **approche exploratoire de segmentation** :
 
-Le Machine Learning est utilisé comme outil d’analyse, et non comme une finalité :
-l’accent est mis sur l’interprétabilité et la valeur métier.
+- **EDA en Python (Jupyter)**
+  - analyse des distributions
+  - corrélations ESG / finance / secteur
+- **Clustering (K-Means)**
+  - identification de profils d’entreprises
+  - segmentation par maturité ESG et risque
 
-Intégration avec Power BI
+👉 Le ML est utilisé **comme outil d’analyse**, pas comme finalité :
+- pas de sur-promesse
+- priorité à l’interprétabilité
 
-Les datasets produits par Dataiku sont :
+---
 
-• stables
-• dénormalisés
-• orientés analyse métier
+## 📤 Export vers Power BI
 
-Ils sont ensuite consommés dans Power BI pour :
-– tableaux de bord ESG
-– lecture sectorielle et géographique
-– restitution CSRD orientée décision
+Les datasets finaux issus de Dataiku sont :
 
-Toute la logique de calcul reste volontairement hors Power BI.
+- **stables**
+- **dénormalisés**
+- **pensés pour l’analyse métier**
 
-Ce que démontre ce projet
+Ils sont ensuite utilisés dans Power BI pour :
+- tableaux de bord ESG
+- lecture sectorielle & géographique
+- restitution CSRD orientée décision
 
-• Maîtrise de Dataiku dans un contexte ESG / CSRD
-• Capacité à structurer un pipeline analytique de bout en bout
-• Approche pragmatique, explicable et orientée décision
-• Intégration fluide Python – Dataiku – Power BI
+👉 Toute la logique métier **reste dans Dataiku**, Power BI est utilisé comme **outil de pilotage**, pas de calcul complexe.
 
-Positionnement du projet
+---
 
-Ce projet est conçu comme un cas d’usage réaliste, proche d’un contexte entreprise,
-et non comme un simple exercice académique.
+## ✅ Ce que démontre ce projet
 
-Il vise à illustrer une approche industrielle de la donnée ESG, applicable à des enjeux de conformité, de pilotage et de stratégie.
+✔ Capacité à structurer un **projet Dataiku de bout en bout**  
+✔ Maîtrise des **enjeux ESG & CSRD**, au-delà de la technique  
+✔ Approche **pragmatique, explicable et orientée décision**  
+✔ Intégration fluide **Python · Dataiku · Power BI**
+
+---
+
+## 🧩 Technologies utilisées
+
+- **Dataiku DSS** (Flow, Recipes, scoring, préparation)
+- **Python / Jupyter** (EDA, clustering, analyses exploratoires)
+- **Power BI** (restitution, storytelling, dashboards)
+- **K-Means** (segmentation ESG)
+- **SQL / logique analytique**
+
+---
+
+## 📌 Positionnement du projet
+
+Ce projet est conçu comme :
+> un **exemple réaliste de chaîne ESG industrielle**,  
+> applicable à un contexte **CSRD / pilotage stratégique**,  
+> et non comme un simple exercice académique.
+
+---
+
+👤 **Auteur**  
+Aurélien Prat – Consultant BI & Data  
+Power BI · Dataiku · Python · ESG / CSRD
