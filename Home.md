@@ -161,5 +161,5 @@ Ce projet est conçu comme :
 ---
 
 👤 **Auteur**  
-Aurélien Prat – Consultant BI & Data  
+Aurélien Prat – Data Analyst  
 Power BI · Dataiku · Python · ESG / CSRD
